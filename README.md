@@ -19,17 +19,17 @@ To set up the project locally:
 - An active Telegram account for bot configuration
 ## Installation
 1. Clone the repository: `git clone https://github.com/saffaseraj/Multilingual-Telegram-Bot.git`
-2. Install dependencies: `pip install -r requirements.txt`
-3. Set up a Python virtual environment:
+2. Install dependencies:
+   ```bash
+   cd Multilingual-Telegram-AI-Bot
+   pip install -r requirements.txt`
+   
+4. Set up a Python virtual environment:
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Linux/macOS
    venv\Scripts\activate  # On Windows
-4. Install the required dependencies listed in `requirements.txt`: `pip install -r requirements.txt`
-
-
-
-
+   
 ## Usage
 1. Configure your bot token and language settings in the `config.py` file (e.g., add your Telegram Bot API token).
 2. Run the bot using the command:
