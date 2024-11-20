@@ -29,6 +29,13 @@ To set up the project locally:
    python -m venv venv
    source venv/bin/activate  # On Linux/macOS
    venv\Scripts\activate  # On Windows
+
+## Configuration
+- Create a `.env` file in the root directory of the project.
+- Add the following line to the `.env` file, replacing `{YOUR_OWN_TELEGRAM_BOT_API_KEY}` with your Telegram Bot API Key:
+  ```plaintext
+  BOT_TOKEN={YOUR_OWN_TELEGRAM_BOT_API_KEY}
+Example: `BOT_TOKEN=123456789:ABCDEF1234567890abcdef1234567890`
    
 ## Usage
 1. Configure your bot token and language settings in the `config.py` file (e.g., add your Telegram Bot API token).
