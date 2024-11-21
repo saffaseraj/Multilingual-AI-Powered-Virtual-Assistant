@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, CallbackContext
 from transformers import pipeline
+import torch
 import speech_recognition as sr
 
 # Load environment variables
@@ -11,8 +12,10 @@ load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 # Initialize the language detection and toxicity detection models
-language_detector = pipeline("text-classification", model="papluca/xlm-roberta-base-language-detection", framework="pt")
-toxicity_detector = pipeline("text-classification", model="unitary/toxic-bert")
+# Dynamically determine device (GPU 0 or -1 CPU)
+device = 0 if torch.cuda.is_available() else -1
+language_detector = pipeline("text-classification", model="papluca/xlm-roberta-base-language-detection", framework="pt", device = device)
+toxicity_detector = pipeline("text-classification", model="unitary/toxic-bert", device = device)
 
 # Speech recognition setup
 recognizer = sr.Recognizer()
