@@ -2,4 +2,4 @@ venv/
 __pycache__/
 *.pyc
 .DS_Store
-.env  # Use this file later for environment variables like your bot token
+.env
