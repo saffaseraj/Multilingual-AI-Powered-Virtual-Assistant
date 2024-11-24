@@ -1,0 +1,18 @@
+{
+    "greetings": "Bonjour ! Vous avez contacté la [Section des intérêts de la République islamique d'Iran] au [bureau] de [Washington, D.C.], [États-Unis].\n\nJe suis votre assistant virtuel alimenté par l'intelligence artificielle. Veuillez noter qu'en tant que modèle d'IA préentraîné, je suis en apprentissage constant. Par conséquent, sachez que cette conversation pourrait être enregistrée, en tout ou en partie, à des fins d'apprentissage, de formation et d'amélioration.\n\n",
+    "responses": {
+        "default": "Pouvez-vous m'indiquer comment je peux vous aider aujourd'hui ?",
+        "language_ack": "Très bien ! Vous parlez [français].",
+        "voice_error": "Désolé, je n'ai pas pu traiter votre message vocal. Pourriez-vous réessayer, s'il vous plaît ?",
+
+        "toxic": {
+            "toxic_l1": "Veuillez éviter d'utiliser un langage inapproprié.",
+            "toxic_l2": "Il serait préférable d'interrompre l'usage d'expressions inadaptées.",
+            "toxic_l3": "Nous ne tolérons pas les agressions verbales, la vulgarité ou un langage offensant.\nPour bénéficier de nos services de qualité, nous vous invitons à utiliser un langage respectueux.",
+            "toxic_l4": "Sachez que cette conversation est enregistrée et pourrait être utilisée à des fins légales par des canaux autorisés.",
+            "toxic_l5": "Si maintenir un dialogue respectueux s'avère difficile, vous pouvez choisir de mettre fin à cette conversation.",
+            "toxic_l6": "Dernier avertissement : merci de respecter les règles de courtoisie, sinon nous devrons interrompre nos services.",
+            "toxic_l7": "Malheureusement, nous ne pouvons pas continuer à vous fournir des services via cette plateforme. Veuillez contacter directement le bureau via les numéros fournis. Bonne journée !"
+        }
+    }
+}

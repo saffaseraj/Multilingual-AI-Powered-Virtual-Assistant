@@ -1,0 +1,17 @@
+{
+    "greetings": "Hello! You have reached the [Interests Section of the Islamic Republic of Iran] in [Washington, D.C], [United States].\n\nI am your AI-powered virtual assistant. Please be informed that as a pre-trained AI model, I am constantly learning. Consequently, please note that all or part of this conversation may be recorded for learning, coaching, and improvement purposes.\n\n",
+    "responses": {
+        "default": "Kindly let me know how I can assist you today.",
+        "language_ack": "All right! You speak [English]",
+        "voice_error": "Sorry, I couldn't process your voice message. Would you try again, please?",
+        "toxic": {
+            "toxic_l1": "Please refrain from using inappropriate language.",
+            "toxic_l2": "It is advisable to discontinue the use of unsuitable expressions.",
+            "toxic_l3": "Kindly understand that verbal aggression, vulgarity, and coarse language are unacceptable.\nFor quality services, we request respectful communication.",
+            "toxic_l4": "Please be informed that this conversation is being recorded and may be used for any necessary purposes through authorized channels.",
+            "toxic_l5": "If maintaining a respectful dialogue is challenging, you may wish to terminate this conversation.",
+            "toxic_l6": "As a final warning, kindly adhere to appropriate decorum, or we may be compelled to cease providing services.",
+            "toxic_l7": "Regrettably, we are unable to continue providing services through this platform. Please contact the office directly via the provided contact numbers. Have a pleasant day!"
+        }
+    }
+}

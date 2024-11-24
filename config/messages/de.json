@@ -1,0 +1,18 @@
+{
+    "greetings": "Hallo! Sie haben die [Interessenvertretung der Islamischen Republik Iran] im [Büro] in [Washington, D.C.], [Vereinigte Staaten] erreicht.\n\nIch bin Ihr KI-gestützter virtueller Assistent. Bitte beachten Sie, dass ich als vortrainiertes KI-Modell ständig dazulerne. Daher kann es sein, dass dieses Gespräch ganz oder teilweise zu Lern-, Schulungs- und Verbesserungszwecken aufgezeichnet wird.\n\n",
+    "responses": {
+        "default": "Können Sie mir bitte mitteilen, wie ich Ihnen heute helfen kann?",
+        "language_ack": "Alles klar! Sie sprechen [Deutsch].",
+        "voice_error": "Entschuldigung, ich konnte Ihre Sprachnachricht nicht verarbeiten. Könnten Sie es bitte erneut versuchen?",
+
+        "toxic": {
+            "toxic_l1": "Bitte unterlassen Sie die Verwendung unangemessener Sprache.",
+            "toxic_l2": "Es wird empfohlen, die Nutzung unpassender Ausdrücke einzustellen.",
+            "toxic_l3": "Bitte beachten Sie, dass wir verbale Aggressionen, vulgäre oder beleidigende Sprache nicht tolerieren.\nFür qualitativ hochwertige Dienstleistungen bitten wir um eine respektvolle Kommunikation.",
+            "toxic_l4": "Bitte beachten Sie, dass dieses Gespräch aufgezeichnet wird und bei Bedarf über autorisierte Kanäle verwendet werden kann.",
+            "toxic_l5": "Sollten Sie Schwierigkeiten haben, einen respektvollen Dialog aufrechtzuerhalten, können Sie dieses Gespräch beenden.",
+            "toxic_l6": "Letzte Warnung: Bitte bewahren Sie den angemessenen Anstand, andernfalls sind wir gezwungen, den Service einzustellen.",
+            "toxic_l7": "Leider können wir über diese Plattform keine weiteren Dienstleistungen anbieten. Bitte wenden Sie sich direkt an das Büro über die bereitgestellten Kontaktdaten. Wir wünschen Ihnen einen angenehmen Tag!"
+        }
+    }
+}

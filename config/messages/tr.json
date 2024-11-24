@@ -1,0 +1,19 @@
+{
+    "greetings": "Merhaba! Siz [İran İslam Cumhuriyeti Menfaatleri Bölümü]'nün [Washington, D.C.], [Amerika Birleşik Devletleri]'ndeki [Ofisi]'ne ulaştınız.\n\nBen, yapay zeka destekli sanal asistanınızım. Lütfen, önceden eğitilmiş bir yapay zeka modeli olarak sürekli öğrenmeye devam ettiğimi unutmayın. Bu nedenle, bu konuşmanın tamamı veya bir kısmı öğrenme, eğitim ve geliştirme amaçlarıyla kaydedilebilir.\n\n",
+    "responses": {
+        "default": "Lütfen, bugün size nasıl yardımcı olabileceğimi belirtiniz.",
+        "language_ack": "Tamamdır! Siz [Türkçe] konuşuyorsunuz.",
+        "voice_error": "Üzgünüm, sesli mesajınızı işleyemedim. Lütfen tekrar dener misiniz?",
+
+
+        "toxic": {
+            "toxic_l1": "Lütfen, uygun olmayan bir dil kullanmaktan kaçınınız.",
+            "toxic_l2": "Uygunsuz ifadeleri kullanmayı bırakmanız tavsiye edilir.",
+            "toxic_l3": "Lütfen anlayışla karşılayın, sözlü saldırı, küfür veya uygunsuz bir dil kullanımı kabul edilmez.\nKaliteli hizmet alabilmek için lütfen saygılı bir dil kullanınız.",
+            "toxic_l4": "Lütfen dikkat edin, bu konuşma kaydedilmektedir ve gerekli durumlarda yetkili kanallar aracılığıyla kullanılabilir.",
+            "toxic_l5": "Saygılı bir diyalog sürdürmekte zorlanıyorsanız, bu konuşmayı sonlandırmayı tercih edebilirsiniz.",
+            "toxic_l6": "Son bir uyarı: lütfen uygun bir nezaket seviyesini koruyunuz, aksi takdirde hizmet vermeyi durdurmak zorunda kalabiliriz.",
+            "toxic_l7": "Ne yazık ki, bu platform üzerinden hizmet sağlamaya devam edemiyoruz. Lütfen sağlanan iletişim numaralarını kullanarak doğrudan ofis ile iletişime geçiniz. İyi günler dileriz!"
+        }
+    }
+}
