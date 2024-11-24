@@ -23,9 +23,14 @@ logging.basicConfig(level=logging.INFO)
 class LanguageManager:
     def __init__(self):
         # Initialize AI models
-        self.language_detector = pipeline("text-classification", model="papluca/xlm-roberta-base-language-detection", framework="pt")
-        self.toxicity_detector = pipeline("text-classification", model="unitary/toxic-bert")
-        self.recognizer = sr.Recognizer()
+        self.language_detector = pipeline(
+            "text-classification",
+            model="papluca/xlm-roberta-base-language-detection",
+            framework="pt")
+        self.toxicity_detector = pipeline(
+            "text-classification",
+            model="unitary/toxic-bert")
+        self.recognizer = sr.Recognizer() # @Saffa S.: Speech-to-Text Recognition
 
     def load_messages(self, language):
         """Load messages for a given language."""
