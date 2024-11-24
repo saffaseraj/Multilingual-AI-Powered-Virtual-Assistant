@@ -1,12 +1,25 @@
+
+# =====================================================================
+# Project: Multilingual Telegram AI Bot
+# Author: Saffa SERAJ
+# Description: This file is part of the Multilingual-Telegram-AI-Bot project,
+#              a scalable, multilingual customer care bot integrated with Telegram.
+#              Provides 24/7 support with text, voice, and AI-powered NLP.
+# Date: 2024-11-24
+# =====================================================================
+
+"""Utility functions for encryption and file management."""
 import os
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
+import logging
 
 # Key path
 KEY_PATH = "config/encryption_key.key"
 
 def get_or_create_encryption_key():
     """
+    Generate or retrieve an encryption key, ensuring secure storage.
     Ensures that the encryption key exists. Generates one if missing.
     Returns the encryption key as bytes.
     """
@@ -17,6 +30,8 @@ def get_or_create_encryption_key():
         key = Fernet.generate_key()
         with open(KEY_PATH, "wb") as key_file:
             key_file.write(key)
+            # Log encryption key creation
+            logging.info("Encryption key generated successfully.")
         print(f"Encryption key generated and saved to {KEY_PATH}")
     else:
         # Read the existing key

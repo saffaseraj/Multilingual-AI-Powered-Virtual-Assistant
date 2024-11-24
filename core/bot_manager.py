@@ -1,3 +1,14 @@
+
+# =====================================================================
+# Project: Multilingual Telegram AI Bot
+# Author: Saffa SERAJ
+# Description: This file is part of the Multilingual-Telegram-AI-Bot project,
+#              a scalable, multilingual customer care bot integrated with Telegram.
+#              Provides 24/7 support with text, voice, and AI-powered NLP.
+# Date: 2024-11-24
+# =====================================================================
+
+"""Handles Telegram Bot operations including message handling and workflow orchestration."""
 from telegram import Update
 from telegram.ext import ApplicationBuilder, Application, CommandHandler, MessageHandler, filters, CallbackContext
 from configparser import ConfigParser  # Ensure ConfigParser is imported
@@ -7,6 +18,7 @@ import logging
 
 logging.basicConfig(level=logging.INFO)
 
+"""Initialize the BotManager and load configurations."""
 class BotManager:
     def __init__(self):
         config = ConfigParser()  # Initialize ConfigParser
@@ -21,6 +33,8 @@ class BotManager:
         self.application.add_handler(MessageHandler(filters.VOICE, self.handle_voice))
 
     def run(self):
+        # Log bot starting
+        logging.info("Initializing BotManager with configurations.")
         """Run the bot application."""
         self.application.run_polling()
 

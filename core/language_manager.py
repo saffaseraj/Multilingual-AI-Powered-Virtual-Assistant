@@ -1,3 +1,14 @@
+
+# =====================================================================
+# Project: Multilingual Telegram AI Bot
+# Author: Saffa SERAJ
+# Description: This file is part of the Multilingual-Telegram-AI-Bot project,
+#              a scalable, multilingual customer care bot integrated with Telegram.
+#              Provides 24/7 support with text, voice, and AI-powered NLP.
+# Date: 2024-11-24
+# =====================================================================
+
+"""Manages multilingual NLP tasks including language detection and toxicity analysis."""
 import os
 import json
 import subprocess
@@ -8,7 +19,7 @@ import logging
 
 logging.basicConfig(level=logging.INFO)
 
-
+"""Initializes the AI pipelines for language detection and toxicity analysis."""
 class LanguageManager:
     def __init__(self):
         # Initialize AI models
@@ -25,6 +36,9 @@ class LanguageManager:
             logging.warning(f"Messages file for {language} not found. Falling back to English.")
             with open("config/messages/en.json", "r", encoding="utf-8") as f:
                 return json.load(f)
+            
+        # Log successful pipeline initialization
+        logging.info("AI pipelines initialized successfully.")
 
     def get_response(self, key, language):
         """Fetch the appropriate response for a given key and language."""
