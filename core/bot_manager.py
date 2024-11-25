@@ -55,9 +55,15 @@ class BotManager:
 
     async def handle_voice(self, update: Update, context: CallbackContext):
         """Handle voice messages."""
-        detected_language = await self.language_manager.process_voice(update, context)
-        if detected_language:
-            response = self.language_manager.get_response("responses.default", detected_language)
-        else:
-            response = self.language_manager.get_response("responses.error", "en")
-        await update.message.reply_text(response)
+        logging.info("handle_voice triggered.")  # Add this line to confirm the method is called
+        try:
+            detected_language = await self.language_manager.process_voice(update, context)
+            if detected_language:
+                response = self.language_manager.get_response("responses.default", detected_language)
+            else:
+                response = self.language_manager.get_response("responses.error", "en")
+            await update.message.reply_text(response)
+        except Exception as e:
+            logging.error(f"Error in handle_voice: {e}")
+            await update.message.reply_text("Sorry, I couldn't process your voice message.")
+

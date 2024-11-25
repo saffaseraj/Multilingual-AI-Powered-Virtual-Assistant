@@ -13,6 +13,7 @@ import os
 import json
 import subprocess
 from transformers import pipeline
+import whisper
 from langdetect import detect
 import speech_recognition as sr
 import logging
@@ -30,7 +31,17 @@ class LanguageManager:
         self.toxicity_detector = pipeline(
             "text-classification",
             model="unitary/toxic-bert")
-        self.recognizer = sr.Recognizer() # @Saffa S.: Speech-to-Text Recognition
+        self.recognizer = sr.Recognizer()  # Speech-to-Text Recognition
+
+    def transcribe_audio(self, file_path):
+        """Transcribe audio using OpenAI Whisper."""
+        try:
+            model = whisper.load_model("tiny")
+            result = model.transcribe(file_path)
+            return result.get("text", "").strip()
+        except Exception as e:
+            logging.error(f"Error in transcribe_audio: {e}")
+            return ""
 
     def load_messages(self, language):
         """Load messages for a given language."""
@@ -41,9 +52,6 @@ class LanguageManager:
             logging.warning(f"Messages file for {language} not found. Falling back to English.")
             with open("config/messages/en.json", "r", encoding="utf-8") as f:
                 return json.load(f)
-            
-        # Log successful pipeline initialization
-        logging.info("AI pipelines initialized successfully.")
 
     def get_response(self, key, language):
         """Fetch the appropriate response for a given key and language."""
@@ -56,6 +64,10 @@ class LanguageManager:
         except KeyError:
             logging.warning(f"Key {key} not found in {language}.json.")
             return "Response not found."
+
+    def get_greeting_message(self, language):
+        """Get the greeting message for a given language."""
+        return self.get_response("greetings", language)
 
     async def detect_language(self, text):
         """Detect the language of the provided text."""
@@ -71,21 +83,42 @@ class LanguageManager:
     async def process_voice(self, update, context):
         """Process a voice message and detect the language."""
         try:
+            # Step 1: Download the voice message
             file = await context.bot.get_file(update.message.voice.file_id)
             file_path = "voice_message.ogg"
             await file.download_to_drive(file_path)
+            logging.info(f"Voice message downloaded to {file_path}.")
 
-            subprocess.run(["ffmpeg", "-y", "-i", file_path, "voice_message.wav"], check=True)
+            # Step 2: Convert .ogg to .wav using ffmpeg
+            wav_file = "voice_message.wav"
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", file_path, wav_file],
+                check=True,
+                capture_output=True,
+                text=True
+            )
+            logging.info(f"FFmpeg conversion successful. WAV file: {wav_file}")
 
-            with sr.AudioFile("voice_message.wav") as source:
-                audio = self.recognizer.record(source)
-                text = self.recognizer.recognize_google(audio)
-                logging.info(f"Recognized text from voice: {text}")
-                return await self.detect_language(text)
+            # Step 3: Transcribe the audio using Whisper
+            transcription = self.transcribe_audio(wav_file)  # Ensure this calls your Whisper transcription method
+            if not transcription:
+                logging.error("Whisper transcription returned an empty result.")
+                await context.bot.send_message(chat_id=update.effective_chat.id, text="Sorry, I couldn't understand the voice message.")
+                return None
+
+            logging.info(f"Transcribed text: {transcription}")
+
+            # Step 4: Detect the language of the transcription
+            detected_language = await self.detect_language(transcription)
+            logging.info(f"Detected language from voice: {detected_language}")
+
+            # Step 5: Respond in the detected language
+            response_message = self.get_response("responses.default", detected_language)
+            await context.bot.send_message(chat_id=update.effective_chat.id, text=response_message)
+
+            return detected_language
+
         except Exception as e:
             logging.error(f"Error in process_voice: {e}")
+            await context.bot.send_message(chat_id=update.effective_chat.id, text="Sorry, there was an error processing your voice message.")
             return None
-
-    def get_greeting_message(self, language):
-        """Get the greeting message for a given language."""
-        return self.get_response("greetings", language)
