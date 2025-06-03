@@ -21,7 +21,7 @@ To run this bot, you need:
 ## Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/Multilingual-Telegram-AI-Bot.git
+   git clone https://github.com/saffaseraj/Multilingual-Telegram-AI-Bot.git
    ```
 2. Navigate to the project directory:
    ```bash
