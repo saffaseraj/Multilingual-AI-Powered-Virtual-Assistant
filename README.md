@@ -27,17 +27,23 @@ To run this bot, you need:
    ```bash
    cd Multilingual-Telegram-AI-Bot
    ```
-3. Install dependencies:
+3. Create your Virtual Environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Kali Linux
+   venv\Scripts\activate  # On Windows
+   ```
+4. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-4. Set up the environment variables:
+5. Set up the environment variables:
    - Create a `.env` file in the root directory.
    - Add your Telegram Bot API token in the following format:
      ```
      TELEGRAM_BOT_TOKEN=your-telegram-bot-token
      ```
-5. Run the bot:
+6. Run the bot:
    ```bash
    python main.py
    ```
