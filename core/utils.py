@@ -12,7 +12,8 @@
 import os
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
-import logging
+from core.appLogger import sys_logger
+from configparser import ConfigParser
 
 # Key path
 KEY_PATH = "config/encryption_key.key"
@@ -31,7 +32,7 @@ def get_or_create_encryption_key():
         with open(KEY_PATH, "wb") as key_file:
             key_file.write(key)
             # Log encryption key creation
-            logging.info("Encryption key generated successfully.")
+            sys_logger.info("Encryption key generated successfully.")
         print(f"Encryption key generated and saved to {KEY_PATH}")
     else:
         # Read the existing key

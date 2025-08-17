@@ -9,3 +9,4 @@ torchaudio>=2.0.0
 langdetect
 cryptography
 whisper
+pytz
