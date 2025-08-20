@@ -12,7 +12,7 @@
 import os
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
-from core.appLogger import sys_logger
+from shared.app_logger import sys_logger
 from configparser import ConfigParser
 
 # Key path

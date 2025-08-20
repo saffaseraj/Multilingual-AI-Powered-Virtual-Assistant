@@ -1,34 +1,68 @@
 # =====================================================================
-# Project: Multilingual Telegram AI Bot
+# Project: Multilingual AI Assistant
 # Author: Saffa SERAJ
-# Description: This file is part of the Multilingual-Telegram-AI-Bot project,
-#              a scalable, multilingual customer care bot integrated with Telegram.
-#              Provides 24/7 support with text, voice, and AI-powered NLP.
-# Date: 2024-11-24
+# Description: Main entry point for the application.
+#              Initializes all components and starts the selected interface.
+# Date: 2024-11-25
 # =====================================================================
 
-from telegram.ext import CommandHandler
-from core.appLogger import setup_combined_logger, configure_root_logger, sys_logger
-from core.bot_manager import BotManager
+# Add src to the Python path to allow for absolute imports
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), 'src')))
 
-# =====================================================================
-# Main entry point for the Multilingual Telegram AI Bot.
-# Sets up logging, initializes the BotManager, and starts the bot.
-# =====================================================================
+from src.shared.app_logger import configure_root_logger, sys_logger
+from src.core.language_manager import LanguageManager
+from src.core.knowledge_base import KnowledgeBase
+from src.core.local_llm import LocalLLM
+from src.core.assistant import VirtualAssistant
+from src.interfaces.telegram_interface import TelegramInterface
+
 def main():
-    """Initialize and run the bot."""
-    #setup_combined_logger()  # Setup logging immediately
+    """
+    Initializes and runs the entire AI Assistant application.
+
+    This function follows these steps:
+    1. Sets up global logging.
+    2. Initializes all core AI components (LanguageManager, KnowledgeBase, LocalLLM).
+    3. Injects these components into the main VirtualAssistant instance.
+    4. Initializes the desired user interface (e.g., TelegramInterface).
+    5. Injects the VirtualAssistant into the interface.
+    6. Runs the interface to start the application.
+    """
+    # 1. Setup Logging
     configure_root_logger()
-    sys_logger.info("Starting the Multilingual Telegram AI Bot...")
+    sys_logger.info("Application starting...")
 
     try:
-        bot_manager = BotManager()
-        bot_manager.run()
-    except KeyboardInterrupt:
-        sys_logger.warning("Shutdown signal received. Stopping the bot gracefully...")
-    except Exception as e:
-        sys_logger.error(f"An unexpected error occurred: {e}", exc_info=True)
+        # 2. Initialize Core Components
+        # These are loaded once and shared across the application.
+        sys_logger.info("Initializing core components...")
+        language_manager = LanguageManager(whisper_model_size="base") # Using 'base' for better accuracy
+        knowledge_base = KnowledgeBase(db_path="./data/vector_db")
+        #local_llm = LocalLLM(model_name="microsoft/DialoGPT-medium")
+        local_llm = LocalLLM(model_name="bigscience/bloomz-560m") # <-- Model upgraded to have a better support of Persian and Multilanguage
+        sys_logger.info("Core components initialized.")
 
+        # 3. Initialize the Virtual Assistant (The Brain)
+        assistant = VirtualAssistant(
+            language_manager=language_manager,
+            llm=local_llm,
+            kb=knowledge_base
+        )
+
+        # 4. Initialize and Run the User Interface (The Body)
+        # In the future, you could have a config flag to choose which interface to run.
+        sys_logger.info("Initializing Telegram Interface...")
+        telegram_bot = TelegramInterface(assistant=assistant)
+        
+        # 5. Start the bot
+        telegram_bot.run()
+
+    except Exception as e:
+        sys_logger.critical(f"A fatal error occurred during application startup: {e}", exc_info=True)
+    finally:
+        sys_logger.info("Application shutting down.")
 
 if __name__ == "__main__":
     main()
