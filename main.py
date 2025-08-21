@@ -9,7 +9,8 @@
 # Add src to the Python path to allow for absolute imports
 import sys
 import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), 'src')))
+PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
+sys.path.insert(0, PROJECT_ROOT)
 
 from src.shared.app_logger import configure_root_logger, sys_logger
 from src.core.language_manager import LanguageManager

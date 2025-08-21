@@ -18,15 +18,19 @@ class KnowledgeBase:
         )
         print(f"Successfully added document with ID: {doc_id}")
 
-    def search(self, query: str, n_results: int = 3) -> List[str]:
+    def search(self, query: str, n_results: int = 3, language: str = 'en') -> List[str]:
         """
         Searches the knowledge base for documents relevant to the query.
         """
         if not query:
             return []
-        
-        results = self.collection.query(
-            query_texts=[query],
-            n_results=n_results
-        )
-        return results.get('documents', [[]])[0]
+        try:
+            results = self.collection.query(
+                query_texts=[query],
+                n_results=n_results,
+                where={"lang": language}
+            )
+            return results.get('documents', [[]])[0]
+        except Exception as e:
+            print(f"An error occurred during knowledge base search: {e}")
+            return []

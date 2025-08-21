@@ -33,8 +33,7 @@ C:.
 +---data
 |   |
 |   +---knowledge_base_source
-|   |   |   document1.txt
-|   |   |   document2.md
+|   |   |   faq_en.json
 |   |   |   faq_fa.json
 |   |   |   persona_en.txt
 |   |   |   persona_fa.txt
