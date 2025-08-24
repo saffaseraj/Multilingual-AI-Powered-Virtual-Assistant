@@ -1,6 +1,42 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.so
 .DS_Store
+
+# IDE and Editor specific files
+.idea/
+.vscode/
+*.swp
+*~
+*.bak
+*.back
+*.back2
+
+# Project-specific ignores
+# --- Security ---
 .env
-commit_message.txt
+config/encryption_key.key
+
+# --- Generated Data & Models ---
+logs/
+data/vector_db/
+data/models/
+
+# --- Build artifacts ---
+/dist/
+/build/
+*.egg-info/

@@ -38,6 +38,9 @@ C:.
 |   |   |   persona_en.txt
 |   |   |   persona_fa.txt
 |   |
+|   +---models
+|   |   |   Meta-Llama-3-8B-Instruct.Q4_K_M.gguf
+|   |
 |   \---vector_db
 |       | (ChromaDB files will be stored here)
 |       |   chroma.sqlite3

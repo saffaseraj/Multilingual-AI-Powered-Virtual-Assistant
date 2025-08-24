@@ -29,16 +29,36 @@ class VirtualAssistant:
 
             detected_language = await self.lang_manager.detect_language(user_query)
             
-            # Search the Knowledge Base (without language filter)
-            relevant_context = self.kb.search(query=user_query)
+            # Search the Knowledge Base (with the language filter)
+            relevant_context = self.kb.search(query=user_query, n_results=2, language=detected_language)
             context_str = "\n".join(relevant_context)
-            sys_logger.info(f"Retrieved context for user '{user_id}':\n---{context_str}\n---")
+            sys_logger.info(f"Retrieved context for lang '{detected_language}' for user '{user_id}':\n---{context_str}\n---")
 
-            # Generate a response using the LLM (without language instruction)
-            final_response_text = self.llm.generate_response(
-                context=context_str,
-                user_query=user_query
-            )
+            # **IMPROVEMENT 1: Handle cases with no context found**
+            if not context_str.strip():
+                sys_logger.warning(f"No relevant context found for query: '{user_query}'")
+                # If there's no context, we can have a simple chat or a default response
+                final_response_text = self.llm.generate_response(
+                    context="No specific context available.", # Give the model a clear signal
+                    user_query=user_query,
+                    language=detected_language
+                )
+            else:
+                # If context is found, proceed as normal
+                final_response_text = self.llm.generate_response(
+                    context=context_str,
+                    user_query=user_query,
+                    language=detected_language
+                )
+
+            # **IMPROVEMENT 2: Prevent sending empty messages**
+            if not final_response_text or not final_response_text.strip():
+                sys_logger.warning("LLM generated an empty response. Falling back to a default message.")
+                if detected_language == 'fa':
+                    final_response_text = "متاسفانه پاسخی برای این سوال پیدا نکردم."
+                else:
+                    final_response_text = "I'm sorry, I couldn't find an answer to that."
+
             msg_logger.info(f"Assistant response for '{user_id}': '{final_response_text}'")
             
             return {

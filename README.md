@@ -1,77 +1,23 @@
+Multilingual-Telegram-AI-BotWelcome to the Multilingual-Telegram-AI-Bot repository! This project provides a scalable and private AI-powered Telegram Bot that offers 24/7 customer care. Powered by a state-of-the-art, locally-hosted Large Language Model (Meta-Llama-3-8B-Instruct), this bot can handle both text and voice requests, understand multiple languages, and provide accurate answers grounded in a customizable knowledge base.This solution is ideal for businesses and developers looking for an efficient, private, and zero-cost virtual assistant that runs entirely on their own hardware.FeaturesLocally-Hosted AI Core: Utilizes a powerful, locally-run Meta-Llama-3-8B-Instruct model, ensuring complete data privacy and zero API costs.Retrieval-Augmented Generation (RAG): Answers are grounded in a customizable knowledge base (/data/knowledge_base_source), significantly reducing hallucinations and providing factual, source-based responses.Multilingual Support: Automatically detects the user's language and responds accordingly, with a strong focus on languages like Persian and English.Text and Voice Interaction: Seamlessly handles both text messages and voice notes through openai-whisper for transcription.High Performance: Leverages llama-cpp-python and NVIDIA CUDA for efficient, GPU-accelerated model inference.Secure Configuration: Sensitive data like API tokens are managed via a .env file and an encrypted configuration (bot.conf).Architecture OverviewThe bot's intelligence is built on a modern, robust RAG architecture:Large Language Model (LLM): Meta-Llama-3-8B-Instruct in GGUF format provides the core reasoning and language generation capabilities.Vector Database: ChromaDB runs as a standalone server, managing the vectorized knowledge base for fast and reliable semantic search.LLM Engine: llama-cpp-python is used for highly optimized inference of the quantized GGUF model on an NVIDIA GPU.Interface: A decoupled Telegram interface handles user interaction, making the core assistant portable to other platforms.System RequirementsThis project requires a specific hardware and software stack to run effectively.HardwareNVIDIA GPU with at least 8 GB of VRAM is required for running the Llama 3 model.SoftwarePython 3.10+GitNVIDIA CUDA Toolkit: Version 12.4 or newer is required to be compatible with modern C++ compilers.C++ Compiler:On Windows: Visual Studio 2022 (with the "Desktop development with C++" workload).On Linux: A modern g++ compiler.CMake: Required for compiling llama-cpp-python.Installation & SetupFollow these steps carefully to set up the project environment.1. Clone the Repositorygit clone https://github.com/saffaseraj/Multilingual-Telegram-AI-Bot.git
+cd Multilingual-Telegram-AI-Bot
+2. Install System DependenciesBefore installing Python packages, you must install the necessary system-level tools for GPU compilation.C++ Compiler: Install Visual Studio 2022 (Community Edition is free) and ensure the "Desktop development with C++" workload is selected during installation.CMake: Download and install the latest version from the CMake official website. Ensure you add CMake to the system PATH during installation.NVIDIA CUDA Toolkit: Download and install the latest stable version (12.4 or newer) from the NVIDIA CUDA Toolkit website. After installation, restart your system and verify the installation by opening a new terminal and running nvcc --version.3. Set Up Python Environment# Create a virtual environment
+python -m venv venv
 
-# Multilingual-Telegram-AI-Bot
+# Activate the environment
+# On Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# On Linux/macOS:
+source venv/bin/activate
+4. Install Python Dependencies with GPU SupportThe llama-cpp-python library needs to be compiled with CUDA support. Run these commands in order.# On Windows (PowerShell)
+# This command tells the installer to build with NVIDIA GPU support
+$env:CMAKE_ARGS = "-DGGML_CUDA=on"
+pip install --force-reinstall --no-cache-dir llama-cpp-python
 
-Welcome to the **Multilingual-Telegram-AI-Bot** repository! A scalable and customizable AI-powered Telegram Bot that offers 24/7 multilingual customer care services. The bot can handle both text and voice requests, detect and correct typos, route users to appropriate services, and continuously learn from interactions. Ideal for businesses looking for an efficient, zero-cost virtual assistant solution.
-
-## Features
-- **Multilingual Support**: Automatically detects and switches languages based on user input.
-- **Text and Voice Interaction**: Handles both text-based messages and voice inputs for seamless communication.
-- **Typo Correction**: Detects and corrects typographical errors in user inputs.
-- **AI-Powered**: Utilizes cutting-edge NLP models for intent recognition, language detection, and toxicity analysis.
-- **Customizable Workflows**: Allows businesses to define and modify service workflows.
-- **Error Recovery**: Fallback mechanisms ensure robust performance.
-- **Secure Configuration**: Sensitive data is encrypted and securely managed.
-
-## Requirements
-To run this bot, you need:
-- Python 3.8+
-- A Telegram Bot API token (obtainable from [BotFather](https://core.telegram.org/bots#botfather))
-- Required Python libraries (see `requirements.txt`)
-
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/saffaseraj/Multilingual-Telegram-AI-Bot.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd Multilingual-Telegram-AI-Bot
-   ```
-3. Create your Virtual Environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Kali Linux
-   venv\Scripts\activate  # On Windows
-   ```
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. Set up the environment variables:
-   - Create a `.env` file in the root directory.
-   - Add your Telegram Bot API token in the following format:
-     ```
-     TELEGRAM_BOT_TOKEN=your-telegram-bot-token
-     ```
-6. Run the bot:
-   ```bash
-   python main.py
-   ```
-
-## Configuration
-All configurations are stored in the `config/` directory. You can customize:
-- Supported languages
-- Workflow definitions
-- Encryption keys for sensitive data
-
-## Usage
-- **Starting the Bot**: Once running, the bot will listen for messages on Telegram.
-- **Handling Messages**: The bot automatically detects language, processes intents, and responds appropriately.
-- **Escalation**: If a query cannot be resolved, the bot can escalate it to a human operator.
-
-## Customization
-### Workflow and Menu Configuration
-Modify the JSON/YAML files in the `config/` directory to define service workflows and menus for your bot.
-
-### Adding New Languages
-1. Add a new language configuration file in the `config/` directory (e.g., `es.json` for Spanish).
-2. Update the `bot.conf` file to include the new language.
-
-## Contributing
-Contributions are welcome! Please fork this repository and create a pull request with your changes.
-
-## License
-This project is licensed under the MIT License. See the `LICENSE` file for details.
-
-## Contact
-For questions or support, feel free to open an issue or contact the repository owner.
+# On Linux/macOS
+CMAKE_ARGS="-DGGML_CUDA=on" pip install --force-reinstall --no-cache-dir llama-cpp-python
+This step will take several minutes as it compiles the library from source. After it completes successfully, install the rest of the dependencies:pip install -r requirements.txt
+5. Download the LLM ModelCreate the directory for the model: mkdir -p data/modelsDownload the recommended quantized Llama 3 model file from Hugging Face:Model: Meta-Llama-3-8B-Instruct.Q4_K_M.gguf (Size: ~4.65 GB)Download Link: QuantFactory/Meta-Llama-3-8B-Instruct-GGUFPlace the downloaded .gguf file inside the data/models/ directory.6. Configure Environment VariablesCreate a .env file in the root directory of the project.Add your Telegram Bot API token to it in the following format:BOT_TOKEN=your-telegram-bot-token
+Running the ApplicationThe application now runs in a client/server model, which requires two separate terminals.Step 1: Start the ChromaDB ServerIn your first terminal, navigate to the project root and run the following command. Keep this terminal open and running in the background.chroma run --path data/vector_db
+Step 2: Ingest the Knowledge Base (One-time Setup)In your second terminal, activate the virtual environment and run the ingestion script. This will read the files from data/knowledge_base_source and populate the vector database.python ingest_knowledge.py
+You only need to run this script once, or whenever you update the knowledge base files.Step 3: Run the Main Bot ApplicationFinally, in the second terminal, run the main application script. The bot will start, connect to the ChromaDB server, and begin listening for messages on Telegram.python main.py
+The first time you run this, it may take a minute to load the Llama 3 model into your GPU's VRAM.CustomizationKnowledge Base: Modify the .json and .txt files in data/knowledge_base_source/ to change the bot's knowledge and persona.Bot Configuration: Adjust settings like the Whisper model size in config/bot.conf.ContributingContributions are welcome! Please fork this repository and create a pull request with your changes.LicenseThis project is licensed under the MIT License.
