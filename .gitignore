@@ -22,6 +22,7 @@ coverage.xml
 .vscode/
 *.swp
 *~
+*.old
 *.bak
 *.back
 *.back2
@@ -40,3 +41,7 @@ data/models/
 /dist/
 /build/
 *.egg-info/
+
+# --- Tests ---
+commit_message.txt
+/temp_drafts
