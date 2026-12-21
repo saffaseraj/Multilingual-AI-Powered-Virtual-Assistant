@@ -37,7 +37,7 @@ Follow these steps carefully to set up the project environment.
 ### Clone the Repository
 ```bash
 git clone https://github.com/saffaseraj/Multilingual-AI-Powered-Virtual-Assistant
-cd Multilingual-Telegram-AI-Bot
+cd Multilingual-AI-Powered-Virtual-Assistant
 ```
 ### Install System Dependencies
 Before installing Python packages, you must install the necessary system-level tools for GPU compilation.
@@ -112,7 +112,7 @@ python main.py
 The first time you run this, it may take a minute to load the Llama 3 model into your GPU's VRAM.
 ##Customization
 - **Knowledge Base**: Modify the `.json` and `.txt` files in `data/knowledge_base_source/` to change the VA's knowledge and persona.
-- **Bot Configuration**: Adjust settings like the Whisper model size in `config/bot.conf`.
+- **Bot Configuration**: Copy `config/bot.conf.example` to `config/bot.conf`, then adjust settings like the Whisper model size. `config/bot.conf`, `.env`, `config/encryption_key.key` and `logs/` are git-ignored and must never be committed.
 
 ## Author & Contact
 This project was developed by **[Saffa SERAJ](https://www.linkedin.com/in/saffa-s-02794274/ "Saffa Seraj's LinkedIn Profile")**.

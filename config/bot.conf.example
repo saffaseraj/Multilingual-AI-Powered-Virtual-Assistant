@@ -1,0 +1,25 @@
+[General]
+botname = My Assistant
+botusername = @my_assistant_bot
+botfathertoken = 
+defaultlanguage = fa
+supportedlanguages = ar, de, en, es-mx, fa, fr-ch, fr, it, pt, ru, tr, ur, zh
+
+[Features]
+enabletoxicitydetection = True
+enablevoiceprocessing = True
+
+[AI_Models]
+whisper_model_size = base
+
+[logging]
+enable_logging = true
+log_directory = logs
+log_filename = bot_log
+log_when = midnight
+log_interval = 1
+log_backup_count = 7
+log_encoding = utf-8
+timezone = ETC/UTC
+log_level = INFO
+

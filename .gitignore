@@ -45,3 +45,17 @@ data/models/
 # --- Tests ---
 commit_message.txt
 /temp_drafts
+
+# --- Added 2026-12-21: secrets & local data never go to Git ---
+.env
+.env.*
+*.key
+config/bot.conf
+logs/
+*.log
+data/vector_db/
+data/models/
+voice_message.*
+*.wav
+*.ogg
+_backup/
